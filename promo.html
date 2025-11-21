@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+<meta charset="UTF-8">
+<title>Promociones - RD Components</title>
+<link rel="shortcut icon" href="favicon_io/apple-touch-icon.png" type="image/x-icon">
+<style>
+/* ===== ESTILO GENERAL ===== */
+body {
+    font: normal 1em "Times New Roman", Helvetica, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #1a1a1a;
+    color: #2b35c0;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #2b35c0;
+}
+
+#titulo_principal {
+    color: white;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+/* ===== GRID DE PROMOCIONES ===== */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.promo-card {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: center;
+  transition: transform 0.3s;
+  padding-bottom: 15px;
+}
+
+.promo-card:hover {
+  transform: scale(1.03);
+}
+
+.promo-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 2px solid #2b35c0;
+}
+
+.promo-card .titulo {
+  font-size: 1.2em;
+  margin: 10px 0 5px;
+}
+
+.promo-card .precios {
+  font-size: 1em;
+}
+
+.promo-card .precio-original {
+  text-decoration: line-through;
+  margin-right: 10px;
+  color: #ccc;
+}
+
+.promo-card .precio-descuento {
+  color: #2b35c0;
+  font-weight: bold;
+}
+
+.promo-card .btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: #2b35c0;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  transition: background 0.3s;
+}
+
+.promo-card .btn:hover {
+  background-color: #1f28a0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-top: 5px solid #1720a0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="titulo_principal">Promoções</h1>
+</header>
+
+<main>
+  <section class="promo-grid" id="promo-grid">
+    <!-- Las tarjetas se generarán dinámicamente -->
+  </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 RD Components. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// Lista de promociones de ejemplo (12 productos)
+const promos = [
+  {titulo: "Monitor 24\"", img: "https://mb.web.sapo.io/4d40c4136e8990e7eca85c914ced157dc00fc4a8.png", precioOriginal: "200€", precioPromo: "150€", link:"#"},
+  {titulo: "Processador Ryzen 5", img: "https://img.terabyteshop.com.br/produto/g/processador-amd-ryzen-5-5500-36ghz-42ghz-turbo-6-cores-12-threads-cooler-wraith-stealth-am4-100-100000457box_138946.jpg", precioOriginal: "300€", precioPromo: "250€", link:"#"},
+  {titulo: "Placa Gráfica RTX 3060", img: "https://m.media-amazon.com/images/I/71tduSp8ooL._AC_SL1500_.jpg", precioOriginal: "500€", precioPromo: "420€", link:"#"},
+  {titulo: "SSD 1TB", img: "https://www.bhphotovideo.com/images/images2000x2000/kingston_skc400s37_1t_kc400_solid_state_drive_1tb_1214178.jpg", precioOriginal: "120€", precioPromo: "90€", link:"#"},
+  {titulo: "Teclado Mecánico", img: "https://tse3.mm.bing.net/th/id/OIP.dmc0L6LiYls-Hn6JL1MsTQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3", precioOriginal: "80€", precioPromo: "60€", link:"#"},
+  {titulo: "Rato Gaming", img: "https://imagedelivery.net/43Fnj6U-Wp34r_kAzviRuA/534fbb9b-ee57-4f6c-d1e2-149b93e66700/preview", precioOriginal: "50€", precioPromo: "35€", link:"#"},
+  {titulo: "Placa mãe Intel", img: "https://thumb.pccomponentes.com/w-530-530/articles/1086/10867289/1851-asus-prime-b860-plus-wifi.jpg", precioOriginal: "150€", precioPromo: "120€", link:"#"},
+  {titulo: "Memoria RAM 16GB", img: "https://th.bing.com/th/id/R.94f53d3da6c0cb04d992e59d74fc9367?rik=F%2bh8C7qcP4%2fJDA&pid=ImgRaw&r=0", precioOriginal: "90€", precioPromo: "70€", link:"#"},
+  {titulo: "Disco Rígido 2TB", img: "https://ae-pic-a1.aliexpress-media.com/kf/S4f49bbeef7af491990217a44556752baM.jpg_220x220q75.jpg_.avif", precioOriginal: "100€", precioPromo: "80€", link:"#"},
+  {titulo: "Auriculares Gaming", img: "https://imagedelivery.net/43Fnj6U-Wp34r_kAzviRuA/3735a30e-9215-42ee-3c73-bfb5aa2c4b00/preview", precioOriginal: "60€", precioPromo: "45€", link:"#"},
+  {titulo: "Fonte de Poder 650W", img: "https://m.media-amazon.com/images/I/71i67t+t1RL._AC_SL1500_.jpg", precioOriginal: "75€", precioPromo: "55€", link:"#"},
+  {titulo: "Gabinete Gaming", img: "https://www.limifield.pt/wp-content/uploads/2022/11/Caixa-Gaming-ABYSM-Danube-Hron-Vidro-Temperado-Argb-1x-Usb3.0-1x-Usb2.0-Preto.jpg", precioOriginal: "120€", precioPromo: "95€", link:"#"}
+];
+
+// Generar tarjetas dinámicamente
+const container = document.getElementById("promo-grid");
+
+promos.forEach(promo => {
+  const card = document.createElement("div");
+  card.className = "promo-card";
+  card.innerHTML = `
+    <img src="${promo.img}" alt="${promo.titulo}">
+    <div class="titulo">${promo.titulo}</div>
+    <div class="precios">
+      <span class="precio-original">${promo.precioOriginal}</span>
+      <span class="precio-descuento">${promo.precioPromo}</span>
+    </div>
+    <a href="${promo.link}" class="btn">Ver Oferta</a>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

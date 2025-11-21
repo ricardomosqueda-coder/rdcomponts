@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+<meta charset="UTF-8">
+<title>Desktops Gaming - RD Components</title>
+<link rel="shortcut icon" href="favicon_io/apple-touch-icon.png" type="image/x-icon">
+
+<style>
+/* ===== ESTILO GENERAL ===== */
+body {
+    font: normal 1em "Times New Roman", Helvetica, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #1a1a1a;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #2b35c0;
+}
+
+#titulo_principal {
+    color: white;
+    font-size: 2.2em;
+}
+
+/* ===== GRID ===== */
+.prod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.prod-card {
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: center;
+  transition: transform 0.3s;
+  padding-bottom: 15px;
+}
+
+.prod-card:hover {
+  transform: scale(1.03);
+}
+
+.prod-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 2px solid #2b35c0;
+}
+
+.prod-card .titulo {
+  font-size: 1.2em;
+  margin: 10px 0 5px;
+}
+
+.prod-card .precio {
+  color: #2b35c0;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.prod-card .btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background-color: #2b35c0;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.prod-card .btn:hover {
+  background-color: #1f28a0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #1a1a1a;
+    text-align: center;
+    padding: 25px;
+    border-top: 5px solid #1720a0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="titulo_principal">Desktops Gaming</h1>
+</header>
+
+<main>
+  <section class="prod-grid" id="prod-grid">
+    <!-- Tarjetas generadas dinámicamente -->
+  </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 RD Components. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// LISTA DE DESKTOPS GAMING (12 productos)
+const desktops = [
+  {titulo: "PC Gaming i5 + RTX 3060", img: "https://s3.chip7.pt/703891/responsive-images/3___page_800_800.webp", precio: "1.150€", link:"#"},
+  {titulo: "PC Gamer Ryzen 7 + RTX 3070", img: "https://s3.chip7.pt/733963/responsive-images/C%C3%B3pia-de-CHIP7_PEGASUS_V62-%281000-x-1000-px%29___page_800_800.webp", precio: "1.450€", link:"#"},
+  {titulo: "PC Gaming Intel i7 + RTX 4060", img: "https://s3.chip7.pt/725486/responsive-images/CHIP7_PEGASUS_V76_SITE___page_800_808.webp", precio: "1.350€", link:"#"},
+  {titulo: "PC Gamer Ryzen 5 + RX 6700 XT", img: "https://s3.chip7.pt/707929/responsive-images/1___page_800_807.webp", precio: "1.100€", link:"#"},
+  {titulo: "Desktop Gaming RGB ATX", img: "https://s3.chip7.pt/710120/responsive-images/thumbnail_CHIP7_PEGASUS_V89_site___page_800_807.webp", precio: "980€", link:"#"},
+  {titulo: "PC Gaming Intel i9 + RTX 4070", img: "https://s3.chip7.pt/733034/responsive-images/CHIP7_PEGASUS_V9-%281000-x-1000-px%29-%281%29___page_800_800.webp", precio: "1.750€", link:"#"},
+  {titulo: "PC Gamer Ryzen 9 Ultimate", img: "https://s3.chip7.pt/733993/responsive-images/CHIP7_PEGASUS_V33_PBA-%281000-x-1000-px%29___page_800_800.webp", precio: "2.050€", link:"#"},
+  {titulo: "Gaming PC Tower RGB", img: "https://s3.chip7.pt/733957/responsive-images/C%C3%B3pia-de-CHIP7_PEGASUS_V63-%281000-x-1000-px%29___page_800_800.webp", precio: "850€", link:"#"},
+  {titulo: "PC Gaming Intel i5 + GTX 1660", img: "https://m.media-amazon.com/images/I/81PLOhHA-eL.jpg", precio: "750€", link:"#"},
+  {titulo: "PC Gamer Ryzen 3 RGB", img: "https://m.media-amazon.com/images/I/71H22okohgL.jpg", precio: "680€", link:"#"},
+  {titulo: "PC Gaming Workstation", img: "https://cdn.mos.cms.futurecdn.net/fJFxzMdfPxsu2CevulaE5T.jpg", precio: "1.250€", link:"#"},
+  {titulo: "PC Gamer Mini-ITX RGB", img: "https://m.media-amazon.com/images/I/71s8t-0sCvL.jpg", precio: "820€", link:"#"}
+];
+
+// Generar tarjetas dinámicamente
+const container = document.getElementById("prod-grid");
+
+desktops.forEach(pc => {
+  const card = document.createElement("div");
+  card.className = "prod-card";
+  card.innerHTML = `
+    <img src="${pc.img}" alt="${pc.titulo}">
+    <div class="titulo">${pc.titulo}</div>
+    <div class="precio">${pc.precio}</div>
+    <a href="${pc.link}" class="btn">Ver Detalhes</a>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

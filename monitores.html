@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+<meta charset="UTF-8">
+<title>Monitores - RD Components</title>
+<link rel="shortcut icon" href="favicon_io/apple-touch-icon.png" type="image/x-icon">
+<style>
+/* ===== ESTILO GENERAL ===== */
+body {
+    font: normal 1em "Times New Roman", Helvetica, sans-serif;
+    background-color: #1a1a1a;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background-color: #1a1a1a;
+    color: #2b35c0;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #2b35c0;
+}
+
+#titulo_principal {
+    color: white;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+/* ===== GRID DE MONITORES ===== */
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.monitor-card {
+  background-color: #1a1a1a;
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  text-align: center;
+  transition: transform 0.3s;
+  padding-bottom: 15px;
+}
+
+.monitor-card:hover {
+  transform: scale(1.03);
+}
+
+.monitor-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-bottom: 2px solid #2b35c0;
+}
+
+.monitor-card .titulo {
+  font-size: 1.2em;
+  margin: 10px 0 5px;
+}
+
+.monitor-card .precio {
+  font-size: 1em;
+  color: #2b35c0;
+  font-weight: bold;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-top: 5px solid #1720a0;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1 id="titulo_principal">Monitores</h1>
+</header>
+
+<main>
+  <section class="monitor-grid" id="monitor-grid">
+    <!-- Las tarjetas se generarán dinámicamente -->
+  </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 RD Components. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+// Lista de monitores de ejemplo
+const monitores = [
+  {nombre: "Samsung Odyssey G7 27\"", img: "https://images.samsung.com/is/image/samsung/p6pim/pt/lc27g75tqspxen/gallery/pt-odyssey-g7-c27g75t-461432-lc27g75tqspxen-536775586?$Q90_1920_1280_F_PNG$", precio: "699€", link:"#"},
+  {nombre: "LG UltraGear 32\"", img: "https://gagadget.com/media/post_big/photo3-UltraGear-GX9-45GX990A-Bendable.jpg", precio: "499€", link:"#"},
+  {nombre: "ASUS TUF Gaming VG27AQ", img: "https://th.bing.com/th/id/R.b963f07acf5a45fde828f1faff943128?rik=ZvAb5jDDNZi9EA&pid=ImgRaw&r=0", precio: "389€", link:"#"},
+  {nombre: "Acer Predator XB273", img: "https://m.media-amazon.com/images/S/aplus-media/vc/5160a9d8-7548-497b-8375-1a39b6fc246f.__CR0,0,1464,600_PT0_SX1464_V1___.jpg", precio: "429€", link:"#"},
+  {nombre: "Dell S2721DGF", img: "https://i0.wp.com/saiganak.com/wp-content/uploads/2019/09/asus-tuf-gaming-vg32vq-vg27aq-00-1.jpg?resize=1200,630", precio: "349€", link:"#"},
+  {nombre: "BenQ EX2780Q", img: "https://tse4.mm.bing.net/th/id/OIP.U6HSsTAx7C__iViGBRC-7AHaHa?pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3", precio: "399€", link:"#"},
+  {nombre: "HP Omen 27i", img: "https://tse3.mm.bing.net/th/id/OIP.2FxlxxI9ZY3r18gicLilYQHaE-?w=700&h=471&rs=1&pid=ImgDetMain&o=7&rm=3", precio: "469€", link:"#"},
+  {nombre: "MSI Optix MAG274QRF", img: "https://optocrypto.com/wp-content/uploads/2020/10/MAG274QRF-QD.jpg", precio: "379€", link:"#"},
+  {nombre: "Gigabyte G32QC", img: "https://tse2.mm.bing.net/th/id/OIP.ZkgyGmGiqJdJzSk1e65MpQHaFG?rs=1&pid=ImgDetMain&o=7&rm=3", precio: "319€", link:"#"},
+  {nombre: "ViewSonic XG270QG", img: "https://img.lazcdn.com/g/p/5550de97ebc3aefaa9c15824512e257f.jpg_720x720q80.jpg", precio: "449€", link:"#"},
+  {nombre: "AOC CQ32G1", img: "https://tse1.mm.bing.net/th/id/OIP.89j9A-YPRbaYdqT-F3bUcQHaDz?rs=1&pid=ImgDetMain&o=7&rm=3", precio: "279€", link:"#"},
+  {nombre: "Philips 275E1S", img: "https://down-id.img.susercontent.com/file/sg-11134201-7rdyv-m16iq67rezdw30", precio: "229€", link:"#"}
+];
+
+// Generar tarjetas dinámicamente
+const container = document.getElementById("monitor-grid");
+
+monitores.forEach(monitor => {
+  const card = document.createElement("div");
+  card.className = "monitor-card";
+  card.innerHTML = `
+    <img src="${monitor.img}" alt="${monitor.nombre}">
+    <div class="titulo">${monitor.nombre}</div>
+    <div class="precio">${monitor.precio}</div>
+    <a href="${monitor.link}" class="btn">Ver Detalles</a>
+  `;
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

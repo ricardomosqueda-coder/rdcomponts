@@ -1,0 +1,241 @@
+/* ===== ESTILO GERAL ===== */
+body {
+    font: normal 1em "Times New Roman", Helvetica, sans-serif;
+    background-color: #1a1a1a;
+    color: #222222;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* ===== CABEÇALHO ===== */
+header {
+    background-color: #1a1a1a;
+    color: #2b35c0;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 5px solid #2b35c0;
+}
+
+#titulo_principal {
+    color: white;
+    background-color: #1a1a1a;
+    text-align: center;
+    font-size: 2.2em;
+    margin-bottom: 10px;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: #f4f4f4;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #c0392b;
+    text-decoration: underline;
+}
+
+/* ===== ARTIGOS ===== */
+article#caixa {
+    background-color: white;
+    width: 700px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+}
+
+h2 {
+    color: white;
+    font-family: "Times New Roman", serif;
+    border-bottom: 2px solid #2b35c0;
+    padding-bottom: 5px;
+}
+
+p {
+    color: white;
+    font-family: Arial, sans-serif;
+    margin-bottom: 10px;
+}
+
+/* ===== LINKS ===== */
+a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #222222;
+    text-decoration: underline;
+}
+
+.especial:hover {
+    color: white;
+    background-color: #c0392b;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* ===== BARRA LATERAL ===== */
+aside {
+    background-color: #1a1a1a;
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 250px;
+    margin: 30px auto;
+    box-shadow: 1px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== RODAPÉ ===== */
+footer {
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 400px;
+    border-top: 5px solid #1720a0;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+}
+.navbar ul {
+    display: flex;
+    gap: 25px;
+}
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+}
+
+/* HERO */
+.hero {
+    margin-top: 90px;
+    width: 100%;
+    height: 80vh;
+    background-image: url("https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding-left: 50px;
+}
+
+.hero-text h1 {
+    font-size: 58px;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.6);
+}
+
+.hero-text p {
+    font-size: 20px;
+    color: #f1f1f1;
+    margin-bottom: 20px;
+}
+
+.btn-hero {
+    background: #000;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.btn-hero:hover {
+    background: #333;
+}
+
+/* CATEGORIAS */
+.categorias {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.categorias h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.categoria-card {
+    height: 280px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.categoria-card:hover {
+    transform: scale(1.05);
+}
+
+.categoria-card .overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+}
+
+/* IMAGENS TEMPORÁRIAS */
+.categoria-card:nth-child(1) { background-image: url("https://www.showmetech.com.br/wp-content/uploads/2021/06/promocao-4-6.jpg"); }
+.categoria-card:nth-child(2) { background-image: url("https://tse3.mm.bing.net/th/id/OIP.y91Wn-p2XdvmYquIM1Ja0AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"); }
+.categoria-card:nth-child(3) { background-image: url("https://img.pccomponentes.com/pcblog/1671062400000/ezgif-com-gif-maker.png"); }
+.categoria-card:nth-child(4) { background-image: url("https://media.moderngamer.com/wp-content/uploads/2024/12/affordable_gaming_pc_setup.jpg?strip=all&lossy=1&ssl=1"); }
+
+/* FOOTER */
+footer {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
